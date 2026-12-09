@@ -4,7 +4,7 @@ import ScrollReveal from "@/components/ScrollReveal";
 const pillars = [
   {
     id: "pillar-mortgage",
-    href: "https://mortgage.lizestrada.com/",
+    href: "/mortgage",
     accent: "#C9A84C",
     accentRgb: "201,168,76",
     icon: (

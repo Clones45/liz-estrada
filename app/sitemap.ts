@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://lizestrada.com";
+  // Must match the canonical origin (www); non-www URLs redirect and are not indexed.
+  const base = SITE_URL;
 
   return [
     {

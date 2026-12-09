@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import LeadCaptureForm from "@/components/LeadCaptureForm";
 
-export const metadata: Metadata = {
-  title: "Book a Free Consultation",
+export const metadata: Metadata = pageMetadata({
+  title: "Free Mortgage, Credit & Funding Consultation | Liz Estrada",
   description:
-    "Schedule your free, no-obligation consultation with Liz Estrada. Get a personalized financial strategy for mortgage, credit repair, or business funding.",
-};
+    "Book a free, no-obligation consultation with Liz Estrada in Visalia, CA. Talk through your mortgage, credit repair or business funding plan.",
+  path: "/consultation",
+});
 
 export default function ConsultationPage() {
   return (
@@ -32,7 +34,7 @@ export default function ConsultationPage() {
             className="font-serif font-bold mb-5"
             style={{ fontSize: "clamp(2rem, 5vw, 3.25rem)", color: "#111827" }}
           >
-            Let&apos;s Build Your{" "}
+            Book a Free Consultation with{" "}
             <span
               style={{
                 background: "linear-gradient(135deg, #C9A84C, #E8C96A)",
@@ -41,7 +43,7 @@ export default function ConsultationPage() {
                 backgroundClip: "text",
               }}
             >
-              Financial Roadmap
+              Liz Estrada
             </span>
           </h1>
           <p className="text-lg leading-relaxed" style={{ color: "#111827" }}>

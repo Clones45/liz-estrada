@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import LeadCaptureForm from "@/components/LeadCaptureForm";
 
-export const metadata: Metadata = {
-  title: "Mortgage Solutions",
+export const metadata: Metadata = pageMetadata({
+  title: "Mortgage Loans in Visalia, CA | Liz Estrada",
   description:
-    "Expert residential mortgage lending: first-time homebuyer programs, conventional, FHA, VA, jumbo loans, and refinancing. Get pre-approved today.",
-};
+    "FHA, VA, conventional, jumbo and refinance loans in Visalia and the Central Valley with Liz Estrada, licensed mortgage loan officer (NMLS #1514454).",
+  path: "/mortgage",
+});
 
 const loanTypes = [
   {
@@ -74,7 +76,7 @@ export default function MortgagePage() {
             className="font-serif font-bold mb-5"
             style={{ fontSize: "clamp(2.25rem, 5vw, 3.5rem)", color: "#111827" }}
           >
-            Your Path to{" "}
+            Mortgage Loans in{" "}
             <span
               style={{
                 background: "linear-gradient(135deg, #C9A84C, #E8C96A)",
@@ -83,7 +85,7 @@ export default function MortgagePage() {
                 backgroundClip: "text",
               }}
             >
-              Homeownership
+              Visalia, CA
             </span>
           </h1>
           <p className="text-lg leading-relaxed mb-8" style={{ color: "#111827" }}>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata, toJsonLd, SITE_URL } from "@/lib/seo";
 import HeroSection from "@/components/HeroSection";
 import PillarGrid from "@/components/PillarGrid";
 import LeadCaptureForm from "@/components/LeadCaptureForm";
@@ -6,11 +7,12 @@ import FaqSection from "@/components/FaqSection";
 import ScrollReveal from "@/components/ScrollReveal";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Liz Estrada | Financial Expert — Mortgage, Credit Repair & Business Funding",
+export const metadata: Metadata = pageMetadata({
+  title: "Liz Estrada | Visalia Mortgage Loan Officer | NMLS 1514454",
   description:
-    "Empowering families and businesses to achieve financial freedom through expert mortgage solutions, credit restoration, and strategic business funding. Trusted since 2003.",
-};
+    "Liz Estrada (NMLS #1514454) is a mortgage loan officer in Visalia, CA, serving the Central Valley, plus credit repair and business funding nationwide.",
+  path: "/",
+});
 
 const testimonials = [
   {
@@ -42,17 +44,21 @@ const testimonials = [
 export default function HomePage() {
   return (
     <>
-      {/* WebPage + speakable schema — tells AI what content to cite/read aloud */}
+      {/* WebPage + speakable schema — linked to the site-wide Person/FinancialService graph */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+          __html: toJsonLd({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: "Liz Estrada | Financial Expert — Mortgage, Credit Repair & Business Funding",
+            "@id": `${SITE_URL}/#webpage`,
+            url: SITE_URL,
+            name: "Liz Estrada | Visalia Mortgage Loan Officer | NMLS 1514454",
             description:
-              "Empowering families and businesses to achieve financial freedom through expert mortgage solutions, credit restoration, and strategic business funding. Serving all 50 U.S. states.",
-            url: "https://lizestrada.com",
+              "Liz Estrada (NMLS #1514454) is a mortgage loan officer in Visalia, CA, serving the Central Valley, plus credit repair and business funding nationwide.",
+            isPartOf: { "@id": `${SITE_URL}/#website` },
+            about: { "@id": `${SITE_URL}/#liz-estrada` },
+            mainEntity: { "@id": `${SITE_URL}/#business` },
             speakable: {
               "@type": "SpeakableSpecification",
               cssSelector: ["#hero-headline", "#about-teaser", "#faq"],
@@ -64,14 +70,9 @@ export default function HomePage() {
                   "@type": "ListItem",
                   position: 1,
                   name: "Home",
-                  item: "https://lizestrada.com",
+                  item: SITE_URL,
                 },
               ],
-            },
-            mainEntity: {
-              "@type": "ProfessionalService",
-              name: "Liz Estrada Financial",
-              url: "https://lizestrada.com",
             },
           }),
         }}

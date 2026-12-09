@@ -1,4 +1,13 @@
 import React from "react";
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Privacy Policy | Liz Estrada Financial",
+  description:
+    "How Liz Estrada Financial collects, uses and protects your personal information across its mortgage, credit repair and business funding services.",
+  path: "/privacy-policy",
+});
 
 export default function PrivacyPolicyPage() {
   return (

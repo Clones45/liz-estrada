@@ -1,4 +1,13 @@
 import React from "react";
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Terms of Service | Liz Estrada Financial",
+  description:
+    "Review the terms of service for Liz Estrada Financial, covering the use of our website and our mortgage, credit repair, and business funding services.",
+  path: "/terms-of-service",
+});
 
 export default function TermsOfServicePage() {
   return (

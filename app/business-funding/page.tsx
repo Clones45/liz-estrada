@@ -166,7 +166,7 @@ export default function BusinessFundingPage() {
             className="font-serif font-bold mb-5"
             style={{ fontSize: "clamp(2.25rem, 5vw, 3.5rem)", color: "#111827" }}
           >
-            Capital for{" "}
+            Business Loans and{" "}
             <span
               style={{
                 background: "linear-gradient(135deg, #C9A84C, #E8C96A)",
@@ -175,11 +175,11 @@ export default function BusinessFundingPage() {
                 backgroundClip: "text",
               }}
             >
-              Corporate Growth
+              Business Lines of Credit
             </span>
           </h1>
           <p className="text-lg leading-relaxed mb-8" style={{ color: "#111827" }}>
-            Stop letting capital constraints limit your vision. Liz connects entrepreneurs and business owners with the right funding vehicles — from unsecured credit lines to SBA programs — to fuel unstoppable growth.
+            Liz Estrada helps entrepreneurs and business owners compare business loans, business lines of credit, SBA programs and startup funding, so you can choose the option that fits your revenue, credit and timeline.
           </p>
 
           {/* Funding stats */}

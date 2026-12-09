@@ -168,7 +168,7 @@ export default function CreditRepairPage() {
             className="font-serif font-bold mb-5"
             style={{ fontSize: "clamp(2.25rem, 5vw, 3.5rem)", color: "#111827" }}
           >
-            Rebuild. Restore.{" "}
+            Credit Repair to Help You{" "}
             <span
               style={{
                 background: "linear-gradient(135deg, #14B8A6, #2DD4BF)",
@@ -177,11 +177,11 @@ export default function CreditRepairPage() {
                 backgroundClip: "text",
               }}
             >
-              Rise.
+              Fix Your Credit
             </span>
           </h1>
           <p className="text-lg leading-relaxed mb-8" style={{ color: "#111827" }}>
-            Your credit score is the gateway to every major financial opportunity in your life. Don&apos;t let errors, collections, or past setbacks hold you back. Liz&apos;s proven system transforms credit profiles — fast.
+            Errors, collections and late payments can hold back your credit score. Liz Estrada&apos;s credit repair service helps you review your credit reports, dispute items that are inaccurate or unverifiable, and build habits that support stronger credit over time.
           </p>
 
           {/* Score improvement showcase */}

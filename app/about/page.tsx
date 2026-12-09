@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import LeadCaptureForm from "@/components/LeadCaptureForm";
 
-export const metadata: Metadata = {
-  title: "About Liz Estrada",
+export const metadata: Metadata = pageMetadata({
+  title: "About Liz Estrada | Visalia Mortgage & Credit Expert",
   description:
-    "Meet Liz Estrada — a financial expert with 20+ years of experience (since 2003) in mortgage lending, credit repair, and business funding. Trusted by 2,500+ clients.",
-};
+    "Meet Liz Estrada (NMLS #1514454), a licensed mortgage loan officer in Visalia, CA, with 20+ years in home loans, credit repair and business funding.",
+  path: "/about",
+});
 
 const milestones = [
   { year: "2003", event: "Founded financial consulting practice, beginning her journey in mortgage lending." },

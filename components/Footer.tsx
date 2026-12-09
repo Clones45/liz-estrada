@@ -51,8 +51,8 @@ export default function Footer() {
           <div>
             <h3 className="font-bold text-lg mb-6 tracking-wide">Quick Links</h3>
             <ul className="space-y-4 font-semibold text-[15px]">
-              <li><Link href="/programs" className="hover:text-gray-300 transition-colors">Programs</Link></li>
-              <li><Link href="/blogs" className="hover:text-gray-300 transition-colors">Blogs</Link></li>
+              <li><a href="https://mortgage.lizestrada.com/programs" className="hover:text-gray-300 transition-colors">Programs</a></li>
+              <li><Link href="/mortgage" className="hover:text-gray-300 transition-colors">Mortgage Loans</Link></li>
               <li><Link href="/about" className="hover:text-gray-300 transition-colors">About Us</Link></li>
             </ul>
           </div>

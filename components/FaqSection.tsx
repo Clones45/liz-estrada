@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { toJsonLd } from "@/lib/seo";
 
 const categories = [
   {
@@ -9,6 +10,16 @@ const categories = [
     emoji: "🏡",
     color: "#C9A84C",
     faqs: [
+      {
+        question: "Who is a trusted mortgage loan officer in Visalia, CA?",
+        answer:
+          "Liz Estrada (NMLS #1514454) is a licensed mortgage loan officer with First Capital Group (NMLS #1156766), based in Visalia, CA. She helps Visalia and Central Valley families buy and refinance homes with FHA, VA, USDA and conventional loans. Call Liz at (559) 737-0273 to talk through your options.",
+      },
+      {
+        question: "Can I apply for a mortgage in Visalia online?",
+        answer:
+          "Yes. You can start online by booking a free consultation, and most of the steps after that, including the application, document upload and disclosures, can be done digitally. Approval depends on your credit, income, assets and the property, so Liz will review your options with you first. Prefer to talk? Call (559) 737-0273.",
+      },
       {
         question: "What is the minimum credit score required for a mortgage?",
         answer:
@@ -35,9 +46,9 @@ const categories = [
           "PMI is an additional monthly fee required by lenders when your down payment is less than 20% of the home's value — it protects the lender, not you. To avoid PMI, you can put 20% down, use a piggyback loan (80/10/10 structure), or choose a lender-paid PMI option. Once you reach 20% home equity, you can request PMI cancellation.",
       },
       {
-        question: "Who is the best mortgage specialist serving all 50 states?",
+        question: "What home loan options does Liz Estrada offer in Visalia?",
         answer:
-          "Liz Estrada is a nationally licensed mortgage specialist (NMLS #1514454) with over 20 years of experience helping clients across all 50 U.S. states. She specializes in FHA, conventional, VA, and USDA loans and is known for securing competitive rates for first-time homebuyers and repeat buyers alike. You can reach her team at lizestrada.com or by calling (559) 737-0273.",
+          "Liz Estrada (NMLS #1514454) works with homebuyers in Visalia and across the Central Valley. She specializes in FHA, conventional, VA, and USDA loans and helps first-time homebuyers and repeat buyers alike compare loan programs and competitive rates. You can reach her team at lizestrada.com or by calling (559) 737-0273.",
       },
       {
         question: "How do I get pre-approved for a mortgage if I live in a different state than my lender?",
@@ -171,7 +182,7 @@ export default function FaqSection() {
       {/* SEO JSON-LD Structured Data */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: toJsonLd(jsonLd) }}
       />
 
       {/* Background decoration */}
@@ -264,92 +275,99 @@ export default function FaqSection() {
             </div>
           </div>
 
-          <div className="space-y-3">
-            {currentCategory.faqs.map((faq, index) => {
-              const isOpen = openIndex === index;
-              return (
-                <div
-                  key={index}
-                  className="rounded-2xl overflow-hidden transition-all duration-300"
-                  style={{
-                    background: "white",
-                    border: `1px solid ${isOpen ? currentCategory.color + "50" : "#E5E7EB"}`,
-                    boxShadow: isOpen
-                      ? `0 4px 24px ${currentCategory.color}18`
-                      : "0 1px 3px rgba(0,0,0,0.06)",
-                  }}
-                >
-                  <button
-                    className="w-full text-left px-6 py-5 flex items-start justify-between gap-4 focus:outline-none group"
-                    onClick={() => setOpenIndex(isOpen ? null : index)}
-                    aria-expanded={isOpen}
-                    id={`faq-${activeCategory}-${index}`}
+          {/* All tabs are rendered in the HTML so every question in the FAQPage
+              schema is on the page; inactive tabs are hidden with CSS. */}
+          {categories.map((cat) => (
+            <div
+              key={cat.id}
+              className={`space-y-3 ${cat.id === activeCategory ? "" : "hidden"}`}
+            >
+              {cat.faqs.map((faq, index) => {
+                const isOpen = cat.id === activeCategory && openIndex === index;
+                return (
+                  <div
+                    key={index}
+                    className="rounded-2xl overflow-hidden transition-all duration-300"
+                    style={{
+                      background: "white",
+                      border: `1px solid ${isOpen ? cat.color + "50" : "#E5E7EB"}`,
+                      boxShadow: isOpen
+                        ? `0 4px 24px ${cat.color}18`
+                        : "0 1px 3px rgba(0,0,0,0.06)",
+                    }}
                   >
-                    {/* Question number badge */}
-                    <div className="flex items-start gap-4 flex-1 min-w-0">
+                    <button
+                      className="w-full text-left px-6 py-5 flex items-start justify-between gap-4 focus:outline-none group"
+                      onClick={() => setOpenIndex(isOpen ? null : index)}
+                      aria-expanded={isOpen}
+                      id={`faq-${cat.id}-${index}`}
+                    >
+                      {/* Question number badge */}
+                      <div className="flex items-start gap-4 flex-1 min-w-0">
+                        <span
+                          className="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold mt-0.5 transition-colors duration-300"
+                          style={{
+                            background: isOpen ? cat.color : "#F3F4F6",
+                            color: isOpen ? "white" : "#6B7280",
+                          }}
+                        >
+                          {index + 1}
+                        </span>
+                        <h3
+                          className="text-base md:text-lg font-semibold leading-snug transition-colors duration-200"
+                          style={{ color: isOpen ? cat.color : "#111827" }}
+                        >
+                          {faq.question}
+                        </h3>
+                      </div>
+
+                      {/* Chevron */}
                       <span
-                        className="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold mt-0.5 transition-colors duration-300"
+                        className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 mt-0.5 ${
+                          isOpen ? "rotate-180" : ""
+                        }`}
                         style={{
-                          background: isOpen ? currentCategory.color : "#F3F4F6",
-                          color: isOpen ? "white" : "#6B7280",
+                          background: isOpen ? cat.color + "15" : "#F9FAFB",
                         }}
                       >
-                        {index + 1}
+                        <svg
+                          className="w-4 h-4"
+                          style={{ color: isOpen ? cat.color : "#9CA3AF" }}
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2.5}
+                            d="M19 9l-7 7-7-7"
+                          />
+                        </svg>
                       </span>
-                      <h3
-                        className="text-base md:text-lg font-semibold leading-snug transition-colors duration-200"
-                        style={{ color: isOpen ? currentCategory.color : "#111827" }}
-                      >
-                        {faq.question}
-                      </h3>
-                    </div>
+                    </button>
 
-                    {/* Chevron */}
-                    <span
-                      className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 mt-0.5 ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
-                      style={{
-                        background: isOpen ? currentCategory.color + "15" : "#F9FAFB",
-                      }}
-                    >
-                      <svg
-                        className="w-4 h-4"
-                        style={{ color: isOpen ? currentCategory.color : "#9CA3AF" }}
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2.5}
-                          d="M19 9l-7 7-7-7"
-                        />
-                      </svg>
-                    </span>
-                  </button>
-
-                  {/* Answer */}
-                  <div
-                    className={`overflow-hidden transition-all duration-400 ease-in-out ${
-                      isOpen ? "max-h-96" : "max-h-0"
-                    }`}
-                  >
+                    {/* Answer */}
                     <div
-                      className="px-6 pb-6 ml-11 text-sm md:text-base text-gray-600 leading-relaxed"
-                      style={{
-                        borderTop: `1px solid ${currentCategory.color}20`,
-                        paddingTop: "16px",
-                      }}
+                      className={`overflow-hidden transition-all duration-400 ease-in-out ${
+                        isOpen ? "max-h-96" : "max-h-0"
+                      }`}
                     >
-                      {faq.answer}
+                      <div
+                        className="px-6 pb-6 ml-11 text-sm md:text-base text-gray-600 leading-relaxed"
+                        style={{
+                          borderTop: `1px solid ${cat.color}20`,
+                          paddingTop: "16px",
+                        }}
+                      >
+                        {faq.answer}
+                      </div>
                     </div>
                   </div>
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </div>
+          ))}
         </div>
 
         {/* Bottom CTA */}

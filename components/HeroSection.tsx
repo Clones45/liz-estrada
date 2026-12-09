@@ -66,10 +66,11 @@ export default function HeroSection() {
 
             {/* Headline */}
             <h1
+              id="hero-headline"
               className="font-serif font-bold leading-tight mb-6"
               style={{ fontSize: "clamp(2.5rem, 5vw, 4rem)", color: "#111827" }}
             >
-              The Three{" "}
+              Liz Estrada,{" "}
               <span
                 style={{
                   background: "linear-gradient(135deg, #C9A84C 0%, #E8C96A 100%)",
@@ -78,13 +79,15 @@ export default function HeroSection() {
                   backgroundClip: "text",
                 }}
               >
-                Pillars
+                Mortgage Loan Officer
               </span>{" "}
-              of Financial Freedom
+              in Visalia, CA
             </h1>
 
             <p className="text-lg leading-relaxed mb-8 max-w-lg" style={{ color: "#111827" }}>
-              For over 20 years, Liz Estrada has helped thousands of families and businesses unlock their financial potential through expert mortgage solutions, credit restoration, and strategic business funding.
+              Looking for a mortgage broker in Visalia, CA? Liz Estrada is a licensed mortgage loan officer with First Capital Group (NMLS #1156766), helping families and business owners with home loans, credit repair and business funding.
+              <br />
+              Serving Visalia and the Central Valley for home loans, with credit repair and business funding nationwide.
             </p>
 
             {/* CTAs */}
@@ -145,7 +148,7 @@ export default function HeroSection() {
             >
               <Image
                 src="/liz-estrada-portrait.png"
-                alt="Liz Estrada — Financial Expert"
+                alt="Liz Estrada, mortgage loan officer in Visalia, CA"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover"
